@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kerjasama Mitra - KingProperty</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --cream: #f7ece1;
+  --lavender-gray: #cac4ce;
+  --periwinkle: #8d86c9;
+  --purple: #725ac1;
+  --dark-purple: #242038;
+  --gold: #e0b96a;
+  --wa-green: #25D366;
+  --wa-green-dark: #128C7E;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background-color: var(--cream); color: var(--dark-purple); overflow-x: hidden; }
+
+/* ── NAV (Diambil dari script asli) ── */
+nav { background: rgba(36,32,56,0.97); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(141,134,201,0.2); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; height: 68px; }
+.nav-brand { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--cream); text-decoration: none; display: flex; align-items: center; gap: 10px; letter-spacing: 0.02em; }
+.nav-brand i { color: var(--gold); font-size: 1.3rem; }
+.nav-links { display: flex; gap: 2rem; font-size: 0.875rem; font-weight: 500; }
+.nav-links a { color: var(--lavender-gray); text-decoration: none; transition: color 0.2s; position: relative; padding-bottom: 4px; }
+.nav-links a.active, .nav-links a:hover { color: var(--cream); }
+.nav-links a.active::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--gold); border-radius: 2px; }
+
+/* Hamburger button (hidden on desktop) */
+.nav-toggle {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  color: var(--cream); font-size: 1.4rem;
+  padding: 6px; line-height: 1;
+}
+
+/* ── HEADER / HERO MITRA ── */
+.hero-mitra {
+  position: relative; padding: 6rem 2rem;
+  background: linear-gradient(150deg, #1a1530 0%, #2d2050 50%, #3d2a80 100%);
+  text-align: center; color: var(--cream);
+  overflow: hidden;
+}
+.hero-mitra::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* Gambar representasi properti */
+  background-size: cover; background-position: center;
+  opacity: 0.15; filter: grayscale(50%);
+}
+.hero-content { position: relative; z-index: 10; max-width: 800px; margin: 0 auto; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(224,185,106,0.15); border: 1px solid rgba(224,185,106,0.35);
+  color: var(--gold); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 100px; margin-bottom: 1.5rem;
+}
+.hero-mitra h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.2; margin-bottom: 1rem;
+}
+.hero-mitra h1 em { font-style: italic; color: var(--gold); }
+.hero-mitra p { color: var(--lavender-gray); font-size: 1.05rem; line-height: 1.75; margin-bottom: 0; }
+
+/* ── SECTION KEUNTUNGAN MITRA ── */
+.mitra-section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+.mitra-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+}
+.mitra-image-wrapper {
+  position: relative; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(36,32,56,0.2);
+}
+.mitra-image-wrapper img {
+  width: 100%; height: auto; display: block; object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.mitra-image-wrapper:hover img { transform: scale(1.05); }
+
+.mitra-content .section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--purple); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.75rem;
+}
+.mitra-content .section-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--gold); border-radius: 2px; }
+.mitra-content h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.2rem;
+  font-weight: 800; color: var(--dark-purple); line-height: 1.2; margin-bottom: 2rem;
+}
+
+.benefits-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.benefit-item {
+  display: flex; align-items: flex-start; gap: 1.2rem;
+  background: white; padding: 1.5rem; border-radius: 16px;
+  border: 1px solid rgba(141,134,201,0.2);
+  box-shadow: 0 10px 30px rgba(36,32,56,0.03);
+  transition: all 0.3s ease;
+}
+.benefit-item:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 15px 40px rgba(36,32,56,0.08); }
+.benefit-icon {
+  width: 54px; height: 54px; border-radius: 12px; flex-shrink: 0;
+  background: rgba(114,90,193,0.1); color: var(--purple);
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+}
+.benefit-text h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; color: var(--dark-purple); margin-bottom: 0.4rem; }
+.benefit-text p { font-size: 0.9rem; color: #5a5566; line-height: 1.6; margin: 0; }
+
+ 
+.cta-section { padding: 0 2rem 5rem; }
+.cta-box {
+  max-width: 1000px; margin: 0 auto;
+  background: var(--dark-purple); border-radius: 24px;
+  padding: 4rem 2rem; text-align: center;
+  position: relative; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(36,32,56,0.25);
+}
+.cta-box::after {
+  content: ''; position: absolute; top: -50%; right: -10%;
+  width: 300px; height: 300px; background: radial-gradient(circle, rgba(224,185,106,0.15) 0%, transparent 70%);
+}
+.cta-box h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; color: var(--cream); margin-bottom: 1rem; position: relative; z-index: 2; }
+.cta-box p { color: var(--lavender-gray); font-size: 1rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; position: relative; z-index: 2; }
+
+/* ── SECTION TABEL PAKET KEMITRAAN ── */
+.table-section { padding: 0 2rem 5rem; max-width: 1200px; margin: 0 auto; }
+.table-section-header { text-align: center; max-width: 650px; margin: 0 auto 3rem; }
+.table-section-header .section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--purple); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.75rem;
+  justify-content: center;
+}
+.table-section-header .section-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--gold); border-radius: 2px; }
+.table-section-header h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.2rem;
+  font-weight: 800; color: var(--dark-purple); line-height: 1.2; margin-bottom: 1rem;
+}
+.table-section-header p { color: #5a5566; font-size: 0.98rem; line-height: 1.7; }
+
+.table-wrapper {
+  overflow-x: auto; border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(36,32,56,0.1);
+  border: 1px solid rgba(141,134,201,0.18);
+}
+.mitra-table { width: 100%; border-collapse: collapse; background: white; min-width: 680px; }
+.mitra-table thead th {
+  background: var(--dark-purple); color: var(--cream);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;
+  font-size: 0.85rem; letter-spacing: 0.03em; text-transform: uppercase;
+  text-align: left; padding: 1.2rem 1.5rem;
+}
+.mitra-table thead th:first-child { border-top-left-radius: 20px; }
+.mitra-table thead th:last-child { border-top-right-radius: 20px; }
+.mitra-table tbody td {
+  padding: 1.3rem 1.5rem; font-size: 0.92rem; color: var(--dark-purple);
+  border-bottom: 1px solid rgba(141,134,201,0.15);
+  vertical-align: top;
+}
+.mitra-table tbody tr:last-child td { border-bottom: none; }
+.mitra-table tbody tr:nth-child(even) { background: rgba(114,90,193,0.04); }
+.mitra-table tbody tr:hover { background: rgba(224,185,106,0.08); }
+.mitra-table .level-cell { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.level-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.level-dot.silver { background: #b7b3c2; }
+.level-dot.gold { background: var(--gold); }
+.level-dot.platinum { background: var(--purple); }
+.badge-recommended {
+  display: inline-block; margin-left: 8px; font-size: 0.68rem; font-weight: 700;
+  color: var(--dark-purple); background: var(--gold);
+  padding: 2px 9px; border-radius: 100px; letter-spacing: 0.02em; vertical-align: middle;
+}
+.mitra-table td small { display: block; color: #8a8493; font-size: 0.8rem; margin-top: 2px; }
+
+@media (max-width: 992px) {
+  .table-section { padding: 0 1.25rem 3.5rem; }
+}
+
+.btn-wa {
+  background: var(--wa-green); color: white;
+  border: none; font-weight: 700; font-size: 1.05rem;
+  padding: 16px 36px; border-radius: 12px; cursor: pointer;
+  transition: all 0.3s; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  position: relative; z-index: 2;
+}
+.btn-wa:hover {
+  background: var(--wa-green-dark); transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+}
+.btn-wa i { font-size: 1.3rem; }
+
+ 
+footer { background: var(--dark-purple); color: var(--lavender-gray); padding: 4rem 2rem 1.5rem; border-top: 1px solid rgba(141,134,201,0.12); }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--cream); display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+.footer-brand-name i { color: var(--gold); }
+.footer-bio { font-size: 0.875rem; line-height: 1.75; color: var(--periwinkle); max-width: 300px; margin-bottom: 1.5rem; }
+.footer-social { display: flex; gap: 10px; }
+.social-btn { width: 36px; height: 36px; border-radius: 8px; background: rgba(141,134,201,0.12); border: 1px solid rgba(141,134,201,0.2); color: var(--lavender-gray); font-size: 0.85rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+.social-btn:hover { background: var(--purple); border-color: var(--purple); color: white; }
+.footer-col h4 { color: var(--cream); font-weight: 600; font-size: 0.9rem; margin-bottom: 1.25rem; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-col ul li a { color: var(--lavender-gray); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; display: flex; align-items: center; gap: 6px; }
+.footer-col ul li a:hover { color: var(--cream); }
+.footer-contact-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.875rem; margin-bottom: 0.75rem; }
+.footer-contact-item i { color: var(--gold); margin-top: 2px; flex-shrink: 0; }
+.footer-bottom { border-top: 1px solid rgba(202,196,206,0.1); padding-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--periwinkle); }
+.footer-bottom a { color: var(--periwinkle); text-decoration: none; }
+.footer-bottom a:hover { color: var(--lavender-gray); }
+
+/* ════════════════════════════════════
+   RESPONSIVE — TABLET (≤ 992px)
+   ════════════════════════════════════ */
+@media (max-width: 992px) {
+  .mitra-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .mitra-image-wrapper { order: -1; }
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .footer-inner > div:first-child { grid-column: 1 / -1; }
+}
+
+/* ════════════════════════════════════
+   RESPONSIVE — MOBILE (≤ 768px)
+   ════════════════════════════════════ */
+@media (max-width: 768px) {
+  .nav-inner { padding: 0 1.25rem; height: 60px; }
+  .nav-brand { font-size: 1.25rem; }
+
+  /* Hamburger toggle muncul, menu jadi dropdown */
+  .nav-toggle { display: block; }
+  .nav-links {
+    position: absolute; top: 60px; left: 0; right: 0;
+    background: rgba(36,32,56,0.98);
+    flex-direction: column; align-items: flex-start;
+    gap: 0; padding: 0.5rem 0;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease;
+    border-bottom: 1px solid rgba(141,134,201,0.2);
+  }
+  .nav-links.open { max-height: 400px; }
+  .nav-links a {
+    width: 100%; padding: 0.85rem 1.25rem;
+    box-sizing: border-box;
+  }
+  .nav-links a.active::after { display: none; }
+  .nav-links a.active { background: rgba(224,185,106,0.1); }
+
+  .hero-mitra { padding: 4rem 1.25rem; }
+  .mitra-section { padding: 3.5rem 1.25rem; }
+  .cta-section { padding: 0 1.25rem 3.5rem; }
+  .cta-box { padding: 3rem 1.5rem; }
+  .cta-box h3 { font-size: 1.6rem; }
+
+  footer { padding: 3rem 1.25rem 1.25rem; }
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-inner > div:first-child { grid-column: auto; }
+  .footer-bio { max-width: 100%; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="kingproperty.html" class="nav-brand">
+      <i class="fa-solid fa-house-chimney"></i>KingProperty
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Beranda</a>
+      <!--  -->
+      <a href="listing.html">Listing</a>
+      <a href="kerjasama.html" class="active">Kerjasama</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="kontak.html">Kontak</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<header class="hero-mitra">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Program Kemitraan</div>
+    <h1>Berkembang & Sukses <em>Bersama</em> KingProperty</h1>
+    <p>Jadilah bagian dari jaringan agen dan developer properti terpercaya. Kami memberikan dukungan penuh untuk memaksimalkan penjualan dan koneksi Anda.</p>
+  </div>
+</header>
+
+<section class="mitra-section">
+  <div class="mitra-grid">
+    <div class="mitra-image-wrapper">
+      <img src="https://cdn1-production-images-kly.akamaized.net/n2krFpwoQd0_BGEbFwwAyfxnFt4=/1200x675/smart/filters:quality(75):strip_icc():format(jpeg)/kly-media-production/medias/3430556/original/038776400_1618548270-group-people-working-out-business-plan-office_1303-15861.jpg" alt="Kerjasama Mitra KingProperty">
+    </div>
+    
+    <div class="mitra-content">
+      <div class="section-eyebrow">Mengapa Memilih Kami?</div>
+      <h2>Keuntungan Menjadi Mitra</h2>
+      
+      <div class="benefits-list">
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fa-solid fa-handshake"></i></div>
+          <div class="benefit-text">
+            <h4>Jaringan Luas</h4>
+            <p>Dapatkan akses instan ke database klien potensial dan investor kami yang tersebar di seluruh Indonesia.</p>
+          </div>
+        </div>
+        
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fa-solid fa-bullhorn"></i></div>
+          <div class="benefit-text">
+            <h4>Dukungan Pemasaran</h4>
+            <p>Materi promosi digital, fotografi profesional, dan fitur properti prioritas di platform KingProperty.</p>
+          </div>
+        </div>
+        
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="benefit-text">
+            <h4>Komisi & Bagi Hasil Menarik</h4>
+            <p>Sistem transparansi profit dengan pembagian hasil yang kompetitif dan menguntungkan kedua belah pihak.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="table-section">
+  <div class="table-section-header">
+    <div class="section-eyebrow">Pilihan Skema</div>
+    <h2>Paket Kemitraan KingProperty</h2>
+    <p>Pilih level kemitraan yang sesuai dengan skala bisnis Anda. Semakin tinggi level, semakin besar komisi dan dukungan yang Anda dapatkan.</p>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="mitra-table">
+      <thead>
+        <tr>
+          <th>Level Mitra</th>
+          <th>Min. Transaksi / Tahun</th>
+          <th>Komisi</th>
+          <th>Benefit Utama</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="level-cell"><span class="level-dot silver"></span>Silver</td>
+          <td>1 – 3 unit<small>Cocok untuk agen individu</small></td>
+          <td>2,5%</td>
+          <td>Akses database klien, materi promosi digital dasar</td>
+        </tr>
+        <tr>
+          <td class="level-cell"><span class="level-dot gold"></span>Gold<span class="badge-recommended">Rekomendasi</span></td>
+          <td>4 – 10 unit<small>Cocok untuk tim kecil / kantor agen</small></td>
+          <td>3,5%</td>
+          <td>Fotografi profesional, fitur properti prioritas di platform</td>
+        </tr>
+        <tr>
+          <td class="level-cell"><span class="level-dot platinum"></span>Platinum</td>
+          <td>&gt; 10 unit<small>Cocok untuk developer & agensi besar</small></td>
+          <td>5%</td>
+          <td>Manajer akun khusus, kampanye pemasaran co-branding, bagi hasil terbaik</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-box">
+    <h3>Siap Bergabung Bersama Kami?</h3>
+    <p>Diskusikan peluang kerjasama, portofolio properti, atau sistem kemitraan kami secara langsung melalui tim representatif kami.</p>
+    <a href="https://wa.me/6281234567890" target="_blank" class="btn-wa">
+      <i class="fa-brands fa-whatsapp"></i> Hubungi Kami via WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name"><i class="fa-solid fa-house-chimney"></i>KingProperty</div>
+      <p class="footer-bio">Solusi terbaik dan terpercaya untuk menemukan properti, dan hunian anda di JAWIR.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigasi</h4>
+      <ul>
+        <li><a href="listing.html#listing"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem;opacity:0.5;"></i>Listing Properti</a></li>
+        <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem;opacity:0.5;"></i>Kerjasama Mitra</a></li>
+        <li><a href="aboutus.html"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem;opacity:0.5;"></i>Tentang Kami</a></li>
+        <li><a href="kontak.html"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem;opacity:0.5;"></i>Hubungi Kami</a></li>
+      </ul>
+    </div>
+    <div id="kontak" class="footer-col">
+      <h4>Kontak Kami</h4>
+      <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>info@kingproperty.com</span></div>
+      <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span>+62 812-3456-7890</span></div>
+      <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Jl. Malioboro No. 12, Yogyakarta</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 KingProperty. All rights reserved.</span>
+    <span><a href="#">Made by</a> · <a href="#">KingProperty</a></span>
+  </div>
+</footer>
+
+<script>
+// ── Mobile Nav Toggle ──
+(function() {
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+
+  toggle.addEventListener('click', () => {
+    const isOpen = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+    toggle.innerHTML = isOpen
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+  });
+
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', false);
+      toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

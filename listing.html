@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listing Properti | KingProperty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root{
+            --cream:#f7ece1;
+            --lavender:#cac4ce;
+            --periwinkle:#8d86c9;
+            --purple:#725ac1;
+            --dark:#242038;
+            --gold:#e0b96a;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Inter',sans-serif;
+            background:var(--cream);
+            color:var(--dark);
+            overflow-x:hidden;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+        background: rgba(36,32,56,0.97);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid rgba(141,134,201,0.2);
+        }
+
+        .nav-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        height: 68px;
+        }
+
+        .nav-brand {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #f7ece1;
+        text-decoration: none;
+
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        letter-spacing: 0.02em;
+        }
+
+        .nav-brand i {
+        color: #e0b96a;
+        font-size: 1.3rem;
+        }
+
+        .nav-links {
+        display: flex;
+        gap: 2rem;
+
+        font-size: 0.875rem;
+        font-weight: 500;
+        }
+
+        .nav-links a {
+        color: #cac4ce;
+        text-decoration: none;
+
+        transition: color .2s;
+
+        position: relative;
+        padding-bottom: 4px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+        color: #f7ece1;
+        }
+
+        .nav-links a.active::after {
+        content: '';
+
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+
+        height: 2px;
+        background: #e0b96a;
+
+        border-radius: 2px;
+        }
+
+        /* Hamburger button (hidden on desktop) */
+        .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--cream);
+        font-size: 1.4rem;
+        padding: 6px;
+        line-height: 1;
+        }
+
+
+        /* ================= HEADER / HERO ================= */
+
+        .hero{
+            min-height:60vh;
+            background:
+            linear-gradient(rgba(36,32,56,.82),
+            rgba(36,32,56,.82)),
+            url('https://picsum.photos/seed/kingproperty-listing/1600/900');
+
+            background-size:cover;
+            background-position:center;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:120px 20px 90px;
+        }
+
+        .hero-content{
+            max-width:900px;
+        }
+
+        .hero-tag{
+            color:var(--gold);
+            letter-spacing:4px;
+            font-size:.9rem;
+            font-weight:700;
+        }
+
+        .hero h1{
+            font-family:'Playfair Display',serif;
+            font-size:clamp(2.6rem,5.5vw,4.5rem);
+            color:white;
+            margin:25px 0;
+            line-height:1.15;
+        }
+
+        .hero p{
+            color:var(--lavender);
+            font-size:1.05rem;
+            line-height:1.8;
+            max-width:650px;
+            margin:0 auto;
+        }
+
+
+        /* ================= SECTION ================= */
+
+        section{
+            padding:100px 10% 120px;
+        }
+
+        .section-header{
+            text-align:center;
+            margin-bottom:50px;
+        }
+
+        .section-header span{
+            color:var(--purple);
+            letter-spacing:3px;
+            font-size:.9rem;
+            font-weight:700;
+        }
+
+        .section-header h2{
+            margin-top:15px;
+            font-size:3rem;
+            font-family:'Playfair Display',serif;
+        }
+
+
+        /* ================= LISTING SECTION ================= */
+
+        .listing-section{
+            background:white;
+        }
+
+        /* Search / filter bar */
+        .filter-bar{
+            max-width:1000px;
+            margin:0 auto 60px;
+            background:#fafafa;
+            border:1px solid rgba(114,90,193,0.12);
+            border-radius:20px;
+            padding:24px 28px;
+            box-shadow:0 10px 25px rgba(36,32,56,.06);
+
+            display:flex;
+            flex-wrap:wrap;
+            gap:18px;
+            align-items:center;
+            justify-content:space-between;
+        }
+
+        .search-input{
+            flex:1;
+            min-width:220px;
+            display:flex;
+            align-items:center;
+            gap:10px;
+            background:white;
+            border:1px solid rgba(114,90,193,0.2);
+            border-radius:12px;
+            padding:12px 16px;
+        }
+
+        .search-input i{
+            color:var(--purple);
+        }
+
+        .search-input input{
+            border:none;
+            outline:none;
+            font-family:'Inter',sans-serif;
+            font-size:.9rem;
+            width:100%;
+            color:var(--dark);
+            background:transparent;
+        }
+
+        .filter-tabs{
+            display:flex;
+            flex-wrap:wrap;
+            gap:10px;
+        }
+
+        .filter-tab{
+            border:1px solid rgba(114,90,193,0.25);
+            background:white;
+            color:var(--purple);
+            font-family:'Inter',sans-serif;
+            font-size:.82rem;
+            font-weight:600;
+            padding:10px 18px;
+            border-radius:999px;
+            cursor:pointer;
+            transition:.25s;
+        }
+
+        .filter-tab:hover{
+            background:rgba(114,90,193,0.08);
+        }
+
+        .filter-tab.active{
+            background:var(--purple);
+            border-color:var(--purple);
+            color:white;
+        }
+
+        /* Property grid */
+        .property-grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:32px;
+        }
+
+        .property-card{
+            background:white;
+            border:1px solid rgba(36,32,56,0.06);
+            border-radius:22px;
+            overflow:hidden;
+            box-shadow:0 10px 30px rgba(36,32,56,.07);
+            transition:transform .35s, box-shadow .35s;
+            display:flex;
+            flex-direction:column;
+        }
+
+        .property-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 22px 40px rgba(36,32,56,.14);
+        }
+
+        .property-media{
+            position:relative;
+            height:220px;
+            overflow:hidden;
+        }
+
+        .property-media img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            transition:transform .5s;
+        }
+
+        .property-card:hover .property-media img{
+            transform:scale(1.07);
+        }
+
+        .status-tag{
+            position:absolute;
+            top:16px;
+            left:16px;
+            background:var(--gold);
+            color:var(--dark);
+            font-size:.72rem;
+            font-weight:800;
+            letter-spacing:.5px;
+            padding:6px 14px;
+            border-radius:999px;
+            text-transform:uppercase;
+        }
+
+        .status-tag.sewa{
+            background:var(--periwinkle);
+            color:white;
+        }
+
+        .type-tag{
+            position:absolute;
+            top:16px;
+            right:16px;
+            background:rgba(36,32,56,.75);
+            color:white;
+            font-size:.72rem;
+            font-weight:600;
+            padding:6px 14px;
+            border-radius:999px;
+        }
+
+        .property-body{
+            padding:24px 22px 22px;
+            display:flex;
+            flex-direction:column;
+            gap:12px;
+            flex:1;
+        }
+
+        .property-price{
+            font-family:'Plus Jakarta Sans',sans-serif;
+            font-size:1.4rem;
+            font-weight:800;
+            color:var(--purple);
+        }
+
+        .property-price span{
+            font-size:.78rem;
+            font-weight:500;
+            color:var(--lavender);
+            filter:brightness(.6);
+        }
+
+        .property-title{
+            font-family:'Playfair Display',serif;
+            font-size:1.25rem;
+            font-weight:700;
+            color:var(--dark);
+            line-height:1.35;
+        }
+
+        .property-location{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            font-size:.85rem;
+            color:#6b6478;
+        }
+
+        .property-location i{
+            color:var(--purple);
+        }
+
+        .property-specs{
+            display:flex;
+            gap:18px;
+            padding:14px 0;
+            border-top:1px dashed rgba(36,32,56,.12);
+            border-bottom:1px dashed rgba(36,32,56,.12);
+            margin:4px 0;
+        }
+
+        .spec-item{
+            display:flex;
+            align-items:center;
+            gap:7px;
+            font-size:.82rem;
+            color:#6b6478;
+            font-weight:500;
+        }
+
+        .spec-item i{
+            color:var(--gold);
+            filter:brightness(.75);
+        }
+
+        .property-actions{
+            display:flex;
+            gap:10px;
+            margin-top:auto;
+        }
+
+        .btn-detail{
+            flex:1;
+            text-align:center;
+            background:var(--dark);
+            color:white;
+            text-decoration:none;
+            font-size:.85rem;
+            font-weight:600;
+            padding:12px 16px;
+            border-radius:12px;
+            transition:.25s;
+        }
+
+        .btn-detail:hover{
+            background:var(--purple);
+        }
+
+        .btn-wa{
+            width:44px;
+            height:44px;
+            flex-shrink:0;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:rgba(114,90,193,0.1);
+            color:var(--purple);
+            border-radius:12px;
+            text-decoration:none;
+            transition:.25s;
+        }
+
+        .btn-wa:hover{
+            background:var(--purple);
+            color:white;
+        }
+
+        .no-result{
+            display:none;
+            text-align:center;
+            color:#8a8394;
+            font-size:.95rem;
+            padding:40px 0;
+        }
+
+        .load-more-wrap{
+            text-align:center;
+            margin-top:50px;
+        }
+
+        .btn-outline{
+            display:inline-block;
+            border:1.5px solid var(--purple);
+            color:var(--purple);
+            background:transparent;
+            font-family:'Inter',sans-serif;
+            font-weight:600;
+            font-size:.9rem;
+            padding:14px 34px;
+            border-radius:999px;
+            cursor:pointer;
+            transition:.25s;
+        }
+
+        .btn-outline:hover{
+            background:var(--purple);
+            color:white;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+        background: #242038;
+        color: #cac4ce;
+        padding: 4rem 2rem 1.5rem;
+        border-top: 1px solid rgba(141,134,201,0.12);
+        }
+
+        .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 3rem;
+        }
+
+        .footer-brand-name {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #f7ece1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 1rem;
+        }
+
+        .footer-brand-name i {
+        color: #e0b96a;
+        }
+
+        .footer-bio {
+        font-size: 0.875rem;
+        line-height: 1.75;
+        color: #8d86c9;
+        max-width: 300px;
+        margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+        display: flex;
+        gap: 10px;
+        }
+
+        .social-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: rgba(141,134,201,0.12);
+        border: 1px solid rgba(141,134,201,0.2);
+        color: #cac4ce;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: .3s;
+        }
+
+        .social-btn:hover {
+        background: #725ac1;
+        border-color: #725ac1;
+        color: white;
+        }
+
+        .footer-col h4 {
+        color: #f7ece1;
+        margin-bottom: 1.25rem;
+        }
+
+        .footer-col ul {
+        list-style: none;
+        }
+
+        .footer-col ul li {
+        margin-bottom: .7rem;
+        }
+
+        .footer-col ul li a {
+        color: #cac4ce;
+        text-decoration: none;
+        transition: .3s;
+        }
+
+        .footer-col ul li a:hover {
+        color: #f7ece1;
+        }
+
+        .footer-contact-item {
+        display: flex;
+        gap: 10px;
+        margin-bottom: .9rem;
+        font-size: .875rem;
+        }
+
+        .footer-contact-item i {
+        color: #e0b96a;
+        }
+
+        .footer-bottom {
+        border-top: 1px solid rgba(202,196,206,0.1);
+        padding-top: 1.25rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #8d86c9;
+        font-size: .78rem;
+        }
+
+        .footer-bottom a {
+        color: #8d86c9;
+        text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+        color: #cac4ce;
+        }
+
+
+        /* ================= ANIMATION ================= */
+
+        .reveal{
+            opacity:0;
+            transform:translateY(50px);
+            transition:1s;
+        }
+
+        .reveal.active{
+            opacity:1;
+            transform:translateY(0);
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width:992px){
+            .property-grid{
+                grid-template-columns:repeat(2,1fr);
+            }
+        }
+
+        @media(max-width:768px){
+
+        .nav-inner{ padding: 0 1.25rem; height: 60px; }
+        .nav-brand{ font-size: 1.25rem; }
+
+        /* Hamburger toggle muncul, menu jadi dropdown */
+        .nav-toggle{ display: block; }
+        .nav-links{
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background: rgba(36,32,56,0.98);
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0;
+            padding: 0.5rem 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            border-bottom: 1px solid rgba(141,134,201,0.2);
+        }
+        .nav-links.open{ max-height: 400px; }
+        .nav-links a{
+            width: 100%;
+            padding: 0.85rem 1.25rem;
+            box-sizing: border-box;
+        }
+        .nav-links a.active::after{ display: none; }
+        .nav-links a.active{ background: rgba(224,185,106,0.1); }
+
+        section{
+            padding:70px 6% 90px;
+        }
+
+        .section-header h2{
+            font-size:2rem;
+        }
+
+        .hero h1{
+            font-size:2.4rem;
+        }
+
+        .filter-bar{
+            flex-direction:column;
+            align-items:stretch;
+        }
+
+        .property-grid{
+            grid-template-columns:1fr;
+        }
+
+        .footer-inner{
+            grid-template-columns:1fr;
+        }
+
+        .footer-bottom{
+            flex-direction:column;
+            gap:10px;
+            text-align:center;
+        }
+
+        }
+
+    </style>
+</head>
+<body>
+
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <i class="fa-solid fa-house-chimney"></i>KingProperty
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Beranda</a>
+      <a href="listing.html" class="active">Listing</a>
+      <a href="kerjasama.html">Kerjasama</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="kontak.html">Kontak</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+
+<!-- HEADER / HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-tag">LISTING PROPERTI</div>
+        <h1>Temukan Hunian Terbaik Pilihan Anda</h1>
+        <p>Jelajahi koleksi rumah, apartemen, ruko, dan tanah pilihan
+            di lokasi-lokasi strategis, dikurasi langsung oleh tim
+            KingProperty.
+        </p>
+    </div>
+</section>
+
+
+<!-- LISTING -->
+<section class="listing-section" id="listing">
+    <div class="section-header">
+        <span>KOLEKSI PROPERTI</span>
+        <h2>Properti Tersedia</h2>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <div class="search-input">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Cari berdasarkan lokasi atau nama properti...">
+        </div>
+
+        <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active" data-filter="semua">Semua</button>
+            <button class="filter-tab" data-filter="rumah">Rumah</button>
+            <button class="filter-tab" data-filter="apartemen">Apartemen</button>
+            <button class="filter-tab" data-filter="tanah">Tanah</button>
+            <button class="filter-tab" data-filter="ruko">Ruko</button>
+        </div>
+    </div>
+
+    <!-- PROPERTY GRID -->
+    <div class="property-grid" id="propertyGrid">
+
+        <div class="property-card reveal" data-type="rumah" data-location="bandung town hall residence">
+            <div class="property-media">
+                <span class="status-tag">Dijual</span>
+                <span class="type-tag">Rumah</span>
+                <img src="dago.jpg" alt="Rumah Town Hall Residence Bandung">
+            </div>
+            <div class="property-body">
+                <div class="property-price">Rp 2,4 Miliar <span>/ unit</span></div>
+                <div class="property-title">Town Hall Residence</div>
+                <div class="property-location"><i class="fa-solid fa-location-dot"></i> Dago, Bandung</div>
+                <div class="property-specs">
+                    <div class="spec-item"><i class="fa-solid fa-bed"></i> 4 KT</div>
+                    <div class="spec-item"><i class="fa-solid fa-bath"></i> 3 KM</div>
+                    <div class="spec-item"><i class="fa-solid fa-ruler-combined"></i> 180 m²</div>
+                </div>
+                <div class="property-actions">
+                    <a href="#" class="btn-detail">Lihat Detail</a>
+                    <a href="#" class="btn-wa"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="property-card reveal" data-type="apartemen" data-location="jakarta selatan sudirman suites">
+            <div class="property-media">
+                <span class="status-tag sewa">Disewa</span>
+                <span class="type-tag">Apartemen</span>
+                <img src="sudirman-suites-QZlCNDU9FfcdvBj2cCYah74LtGOPMJBfOim5uSBy.jpg" alt="Apartemen Sudirman Suites Jakarta">
+            </div>
+            <div class="property-body">
+                <div class="property-price">Rp 12 Juta <span>/ bulan</span></div>
+                <div class="property-title">Sudirman Suites</div>
+                <div class="property-location"><i class="fa-solid fa-location-dot"></i> Jakarta Selatan</div>
+                <div class="property-specs">
+                    <div class="spec-item"><i class="fa-solid fa-bed"></i> 2 KT</div>
+                    <div class="spec-item"><i class="fa-solid fa-bath"></i> 2 KM</div>
+                    <div class="spec-item"><i class="fa-solid fa-ruler-combined"></i> 65 m²</div>
+                </div>
+                <div class="property-actions">
+                    <a href="#" class="btn-detail">Lihat Detail</a>
+                    <a href="#" class="btn-wa"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="property-card reveal" data-type="tanah" data-location="ubud bali kavling siap bangun">
+            <div class="property-media">
+                <span class="status-tag">Dijual</span>
+                <span class="type-tag">Tanah</span>
+                <img src="ubud bali.jpg" alt="Tanah Kavling Ubud Bali">
+            </div>
+            <div class="property-body">
+                <div class="property-price">Rp 850 Juta <span>/ 500 m²</span></div>
+                <div class="property-title">Kavling Siap Bangun</div>
+                <div class="property-location"><i class="fa-solid fa-location-dot"></i> Ubud, Bali</div>
+                <div class="property-specs">
+                    <div class="spec-item"><i class="fa-solid fa-ruler-combined"></i> 500 m²</div>
+                    <div class="spec-item"><i class="fa-solid fa-road"></i> Akses Jalan Aspal</div>
+                </div>
+                <div class="property-actions">
+                    <a href="#" class="btn-detail">Lihat Detail</a>
+                    <a href="#" class="btn-wa"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="property-card reveal" data-type="rumah" data-location="yogyakarta jakal residence">
+            <div class="property-media">
+                <span class="status-tag">Dijual</span>
+                <span class="type-tag">Rumah</span>
+                <img src="jakal.jpg" alt="Rumah Jakal Residence Yogyakarta">
+            </div>
+            <div class="property-body">
+                <div class="property-price">Rp 1,1 Miliar <span>/ unit</span></div>
+                <div class="property-title">Jakal Residence</div>
+                <div class="property-location"><i class="fa-solid fa-location-dot"></i> Jl. Kaliurang, Yogyakarta</div>
+                <div class="property-specs">
+                    <div class="spec-item"><i class="fa-solid fa-bed"></i> 3 KT</div>
+                    <div class="spec-item"><i class="fa-solid fa-bath"></i> 2 KM</div>
+                    <div class="spec-item"><i class="fa-solid fa-ruler-combined"></i> 120 m²</div>
+                </div>
+                <div class="property-actions">
+                    <a href="#" class="btn-detail">Lihat Detail</a>
+                    <a href="#" class="btn-wa"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="property-card reveal" data-type="ruko" data-location="surabaya darmo trade center">
+            <div class="property-media">
+                <span class="status-tag">Dijual</span>
+                <span class="type-tag">Ruko</span>
+                <img src="Darmo.jpg" alt="Ruko Darmo Trade Center Surabaya">
+            </div>
+            <div class="property-body">
+                <div class="property-price">Rp 3,2 Miliar <span>/ unit</span></div>
+                <div class="property-title">Darmo Trade Center</div>
+                <div class="property-location"><i class="fa-solid fa-location-dot"></i> Darmo, Surabaya</div>
+                <div class="property-specs">
+                    <div class="spec-item"><i class="fa-solid fa-building"></i> 3 Lantai</div>
+                    <div class="spec-item"><i class="fa-solid fa-ruler-combined"></i> 200 m²</div>
+                </div>
+                <div class="property-actions">
+                    <a href="#" class="btn-detail">Lihat Detail</a>
+                    <a href="#" class="btn-wa"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="property-card reveal" data-type="apartemen" data-location="bekasi grand dhika city">
+            <div class="property-media">
+                <span class="status-tag">Dijual</span>
+                <span class="type-tag">Apartemen</span>
+                <img src="grand dicka.jpg" alt="Apartemen Grand Dhika City Bekasi">
+            </div>
+            <div class="property-body">
+                <div class="property-price">Rp 480 Juta <span>/ unit</span></div>
+                <div class="property-title">Grand Dhika City</div>
+                <div class="property-location"><i class="fa-solid fa-location-dot"></i> Bekasi Timur</div>
+                <div class="property-specs">
+                    <div class="spec-item"><i class="fa-solid fa-bed"></i> 2 KT</div>
+                    <div class="spec-item"><i class="fa-solid fa-bath"></i> 1 KM</div>
+                    <div class="spec-item"><i class="fa-solid fa-ruler-combined"></i> 36 m²</div>
+                </div>
+                <div class="property-actions">
+                    <a href="#" class="btn-detail">Lihat Detail</a>
+                    <a href="#" class="btn-wa"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="property-card reveal" data-type="tanah" data-location="malang batu kavling wisata">
+            <div class="property-media">
+                <span class="status-tag">Dijual</span>
+                <span class="type-tag">Tanah</span>
+                <img src="kavling wisata batu.jpg" alt="Tanah Kavling Wisata Batu Malang">
+            </div>
+            <div class="property-body">
+                <div class="property-price">Rp 1,3 Miliar <span>/ 1000 m²</span></div>
+                <div class="property-title">Kavling Wisata Batu</div>
+                <div class="property-location"><i class="fa-solid fa-location-dot"></i> Batu, Malang</div>
+                <div class="property-specs">
+                    <div class="spec-item"><i class="fa-solid fa-ruler-combined"></i> 1000 m²</div>
+                    <div class="spec-item"><i class="fa-solid fa-mountain"></i> View Pegunungan</div>
+                </div>
+                <div class="property-actions">
+                    <a href="#" class="btn-detail">Lihat Detail</a>
+                    <a href="#" class="btn-wa"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="property-card reveal" data-type="ruko" data-location="jakarta barat kebon jeruk corner">
+            <div class="property-media">
+                <span class="status-tag sewa">Disewa</span>
+                <span class="type-tag">Ruko</span>
+                <img src="kebon jeruk.jpg" alt="Ruko Kebon Jeruk Corner Jakarta Barat">
+            </div>
+            <div class="property-body">
+                <div class="property-price">Rp 65 Juta <span>/ tahun</span></div>
+                <div class="property-title">Kebon Jeruk Corner</div>
+                <div class="property-location"><i class="fa-solid fa-location-dot"></i> Jakarta Barat</div>
+                <div class="property-specs">
+                    <div class="spec-item"><i class="fa-solid fa-building"></i> 2 Lantai</div>
+                    <div class="spec-item"><i class="fa-solid fa-ruler-combined"></i> 90 m²</div>
+                </div>
+                <div class="property-actions">
+                    <a href="#" class="btn-detail">Lihat Detail</a>
+                    <a href="#" class="btn-wa"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="property-card reveal" data-type="rumah" data-location="tangerang selatan bintaro elegance">
+            <div class="property-media">
+                <span class="status-tag">Dijual</span>
+                <span class="type-tag">Rumah</span>
+                <img src="bintaro elegence.jpg" alt="Rumah Bintaro Elegance Tangerang Selatan">
+            </div>
+            <div class="property-body">
+                <div class="property-price">Rp 3,7 Miliar <span>/ unit</span></div>
+                <div class="property-title">Bintaro Elegance</div>
+                <div class="property-location"><i class="fa-solid fa-location-dot"></i> Bintaro, Tangerang Selatan</div>
+                <div class="property-specs">
+                    <div class="spec-item"><i class="fa-solid fa-bed"></i> 5 KT</div>
+                    <div class="spec-item"><i class="fa-solid fa-bath"></i> 4 KM</div>
+                    <div class="spec-item"><i class="fa-solid fa-ruler-combined"></i> 250 m²</div>
+                </div>
+                <div class="property-actions">
+                    <a href="#" class="btn-detail">Lihat Detail</a>
+                    <a href="#" class="btn-wa"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="no-result" id="noResult">Tidak ada properti yang cocok dengan pencarian Anda.</p>
+
+    <div class="load-more-wrap">
+        <button class="btn-outline">Muat Lebih Banyak</button>
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand-name">
+                <i class="fa-solid fa-house-chimney"></i>KingProperty
+            </div>
+            <p class="footer-bio">
+                Solusi terbaik dan terpercaya untuk menemukan properti,
+                dan hunian anda di JAWIR.
+            </p>
+
+            <div class="footer-social">
+                <a href="#" class="social-btn">
+                <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="social-btn">
+                <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-btn">
+                <i class="fa-brands fa-tiktok"></i>
+                </a>
+                <a href="#" class="social-btn">
+                <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Navigasi</h4>
+            <ul>
+                <li>
+                    <a href="listing.html#listing">
+                        <i class="fa-solid fa-chevron-right"
+                        style="font-size:0.65rem;opacity:0.5;"></i>
+                        Listing Properti
+                    </a>
+                </li>
+
+                <li>
+                    <a href="index.html#kerjasama">
+                        <i class="fa-solid fa-chevron-right"
+                        style="font-size:0.65rem;opacity:0.5;"></i>
+                        Kerjasama Mitra
+                    </a>
+                </li>
+
+                <li>
+                    <a href="aboutus.html">
+                        <i class="fa-solid fa-chevron-right"
+                        style="font-size:0.65rem;opacity:0.5;"></i>
+                        Tentang Kami
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#kontak">
+                        <i class="fa-solid fa-chevron-right"
+                        style="font-size:0.65rem;opacity:0.5;"></i>
+                        Hubungi Kami
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div id="kontak" class="footer-col">
+            <h4>Kontak Kami</h4>
+
+            <div class="footer-contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span>info@kingproperty.com</span>
+            </div>
+
+            <div class="footer-contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <span>+62 812-3456-7890</span>
+            </div>
+
+            <div class="footer-contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Jl. Malioboro No. 12, Yogyakarta</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>&copy; 2026 KingProperty. All rights reserved.</span>
+        <span>
+        <a href="#">Made by</a> ·
+        <a href="#">KingProperty</a>
+        </span>
+    </div>
+</footer>
+
+<script>
+
+/* Mobile Nav Toggle */
+(function() {
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+
+  toggle.addEventListener('click', () => {
+    const isOpen = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+    toggle.innerHTML = isOpen
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+  });
+
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', false);
+      toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    });
+  });
+})();
+
+/* Reveal Animation */
+
+const reveals = document.querySelectorAll('.reveal');
+
+function revealElements(){
+    reveals.forEach(el=>{
+        const top = el.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+            el.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll',revealElements);
+revealElements();
+
+
+/* Filter & Search Listing */
+
+const filterTabs = document.querySelectorAll('.filter-tab');
+const propertyCards = document.querySelectorAll('.property-card');
+const searchInput = document.getElementById('searchInput');
+const noResult = document.getElementById('noResult');
+let activeFilter = 'semua';
+
+function applyFilters(){
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    propertyCards.forEach(card=>{
+        const matchesType = activeFilter === 'semua' || card.dataset.type === activeFilter;
+        const matchesSearch = card.dataset.location.includes(query);
+
+        if(matchesType && matchesSearch){
+            card.style.display = 'flex';
+            visibleCount++;
+        }else{
+            card.style.display = 'none';
+        }
+    });
+
+    noResult.style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+filterTabs.forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+        filterTabs.forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active');
+        activeFilter = tab.dataset.filter;
+        applyFilters();
+    });
+});
+
+searchInput.addEventListener('input', applyFilters);
+
+</script>
+
+</body>
+</html>

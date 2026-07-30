@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KingProperty</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --cream: #f7ece1;
+  --lavender-gray: #cac4ce;
+  --periwinkle: #8d86c9;
+  --purple: #725ac1;
+  --dark-purple: #242038;
+  --gold: #e0b96a;
+}
+*, *::before, *::after { 
+  box-sizing: border-box; margin: 0; padding: 0; 
+}
+body { 
+  font-family: 'Inter', sans-serif; background-color: var(--cream); color: var(--dark-purple); overflow-x: hidden; 
+}
+
+/* ── NAV ── */
+nav {
+  background: rgba(36,32,56,0.97);
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid rgba(141,134,201,0.2);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  height: 68px;
+}
+.nav-brand {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--cream); text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+  letter-spacing: 0.02em;
+}
+.nav-brand i { 
+  color: var(--gold); font-size: 1.3rem; 
+}
+.nav-links { 
+  display: flex; gap: 2rem; font-size: 0.875rem; font-weight: 500; 
+}
+.nav-links a {
+  color: var(--lavender-gray); text-decoration: none;
+  transition: color 0.2s; position: relative; padding-bottom: 4px;
+}
+.nav-links a.active, .nav-links a:hover { 
+  color: var(--cream); 
+}
+.nav-links a.active::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--gold); border-radius: 2px;
+}
+
+/* Hamburger button (hidden on desktop) */
+.nav-toggle {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  color: var(--cream); font-size: 1.4rem;
+  padding: 6px; line-height: 1;
+}
+
+
+
+/* ── HERO ── */
+.hero {
+  position: relative; min-height: 80vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(150deg, #1a1530 0%, #2d2050 50%, #3d2a80 100%);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('unsplash4.jpeg');
+  background-size: cover; background-position: center;
+  opacity: 0.12; filter: saturate(0.5);
+}
+
+.particle {
+  position: absolute; border-radius: 50%;
+  /* background: var(--gold); opacity: 0.06; */
+  animation: float-up linear infinite;
+}
+@keyframes float-up {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 0.08; }
+  90% { opacity: 0.04; }
+  100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+}
+.hero-content {
+  position: relative; z-index: 10;
+  text-align: center; max-width: 720px; padding: 2rem;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(224,185,106,0.15);
+  border: 1px solid rgba(224,185,106,0.35);
+  color: var(--gold); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 100px;
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800; line-height: 1.15;
+  color: var(--cream); margin-bottom: 1.2rem;
+}
+.hero h1 em { 
+  font-style: italic; color: var(--gold); 
+}
+.hero p {
+  color: var(--lavender-gray); font-size: 1.05rem;
+  line-height: 1.75; margin-bottom: 2.5rem;
+}
+.hero-cta {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+}
+.btn-primary {
+  background: var(--gold); color: var(--dark-purple);
+  border: none; font-weight: 700; font-size: 0.9rem;
+  padding: 14px 28px; border-radius: 10px; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { 
+  transform: translateY(-2px); box-shadow: 0 8px 24px rgba(224,185,106,0.4); 
+}
+.btn-outline {
+  background: transparent; color: var(--cream);
+  border: 1.5px solid rgba(202,196,206,0.5);
+  font-weight: 600; font-size: 0.9rem;
+  padding: 14px 28px; border-radius: 10px; cursor: pointer;
+  transition: all 0.2s; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-outline:hover { 
+  border-color: var(--cream); background: rgba(255,255,255,0.07); 
+}
+.hero-scroll { 
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 10; 
+}
+.hero-scroll span {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: var(--lavender-gray); font-size: 0.72rem; letter-spacing: 0.1em;
+  text-transform: uppercase; cursor: pointer; animation: bounce 2s infinite;
+}
+@keyframes bounce { 
+  0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} 
+}
+.hero-scroll i { 
+  font-size: 1rem; color: var(--gold); 
+}
+
+
+
+/* ── SECTION LABEL ── */
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--purple); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.75rem;
+}
+.section-eyebrow::before {
+  content: ''; width: 28px; height: 2px; background: var(--gold); border-radius: 2px;
+}
+.section-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 800; color: var(--dark-purple); line-height: 1.2; margin-bottom: 0.5rem;
+}
+.section-sub { color: var(--periwinkle); font-size: 0.95rem; line-height: 1.6; }
+
+/* ── FULLSCREEN CAROUSEL ── */
+#listing { 
+  position: relative; overflow: hidden; 
+}
+.carousel-section {
+  padding: 6rem 0 4rem;
+  background: var(--dark-purple);
+  position: relative;
+}
+.carousel-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(114,90,193,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.carousel-header {
+  text-align: center; max-width: 700px; margin: 0 auto 3.5rem;
+  padding: 0 2rem;
+}
+.carousel-header .section-eyebrow { color: var(--gold); }
+.carousel-header .section-title { color: var(--cream); }
+.carousel-header .section-sub { color: var(--lavender-gray); }
+
+/* Track */
+.carousel-viewport {
+  width: 100%; overflow: hidden; position: relative;
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.65s cubic-bezier(0.77,0,0.18,1);
+  will-change: transform;
+}
+
+/* Cards — single wide horizontal per slide */
+.carousel-slide {
+  flex: 0 0 100%; width: 100%;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 5vw;
+}
+.property-card {
+  width: 100%; max-width: 960px;
+  background: #1c1735;
+  border: 1px solid rgba(141,134,201,0.2);
+  border-radius: 24px; overflow: hidden;
+  position: relative;
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 400px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  transition: box-shadow 0.3s;
+}
+.property-card:hover {
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(224,185,106,0.3);
+}
+.card-img-wrap {
+  position: relative; overflow: hidden;
+  min-height: 380px;
+}
+.card-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease;
+  display: block;
+}
+.property-card:hover .card-img-wrap img { 
+  transform: scale(1.05); 
+}
+.card-badge {
+  position: absolute; top: 18px; left: 18px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+  padding: 6px 14px; border-radius: 100px;
+  text-transform: uppercase; z-index: 2;
+}
+.badge-jual { 
+  background: var(--gold); color: var(--dark-purple); 
+}
+.badge-sewa { 
+  background: var(--periwinkle); color: white; 
+}
+.badge-hot {
+  position: absolute; top: 18px; right: 18px;
+  background: rgba(114,90,193,0.9); color: white;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em;
+  padding: 5px 12px; border-radius: 100px; text-transform: uppercase; z-index: 2;
+}
+.card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(28,23,53,0.3) 0%, transparent 60%);
+}
+.card-body {
+  padding: 2.5rem 2.25rem;
+  display: flex; flex-direction: column; gap: 0.75rem;
+  justify-content: center;
+}
+.card-num {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+  color: var(--gold); text-transform: uppercase; opacity: 0.8;
+}
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem; font-weight: 800; color: var(--cream); line-height: 1.25;
+}
+.card-price {
+  color: var(--gold); font-size: 1.4rem; font-weight: 700;
+  margin-top: 0.25rem;
+}
+.card-loc { 
+  color: var(--lavender-gray); font-size: 0.875rem; display: flex; align-items: center; gap: 7px; 
+}
+.card-loc i { 
+  color: var(--periwinkle); 
+}
+.card-desc { 
+  color: rgba(202,196,206,0.7); font-size: 0.85rem; line-height: 1.65; margin-top: 0.25rem; 
+}
+.card-specs {
+  display: flex; gap: 1.25rem; margin-top: 0.5rem;
+  border-top: 1px solid rgba(141,134,201,0.15); padding-top: 1rem;
+}
+.spec-item { 
+  display: flex; align-items: center; gap: 6px; color: var(--lavender-gray); font-size: 0.82rem; 
+}
+.spec-item i { 
+  color: var(--periwinkle); font-size: 0.78rem; 
+}
+.card-cta {
+  margin-top: 0.75rem;
+  display: flex; gap: 0.75rem;
+}
+.btn-card {
+  padding: 11px 24px; border-radius: 10px;
+  font-size: 0.875rem; font-weight: 600; cursor: pointer;
+  border: none; transition: all 0.2s;
+}
+.btn-card-primary { 
+  background: var(--purple); color: white; 
+}
+.btn-card-primary:hover { 
+  background: var(--gold); color: var(--dark-purple); 
+}
+.btn-card-ghost {
+  background: transparent; color: var(--lavender-gray);
+  border: 1px solid rgba(141,134,201,0.35) !important;
+  display: flex; align-items: center; gap: 6px;
+}
+.btn-card-ghost:hover { 
+  border-color: var(--periwinkle) !important; color: var(--periwinkle); 
+}
+
+/* Carousel Controls */
+.carousel-controls {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.5rem; margin-top: 3rem; padding: 0 2rem;
+}
+.carousel-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(141,134,201,0.15);
+  border: 1px solid rgba(141,134,201,0.3);
+  color: var(--lavender-gray); font-size: 1rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.carousel-btn:hover:not(:disabled) {
+  background: var(--purple); border-color: var(--purple); color: white;
+  transform: scale(1.08);
+}
+.carousel-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.carousel-dots { display: flex; gap: 8px; align-items: center; }
+.carousel-dot {
+  width: 8px; height: 8px; border-radius: 100px;
+  background: rgba(141,134,201,0.35); border: none; cursor: pointer;
+  transition: all 0.3s; padding: 0;
+}
+.carousel-dot.active { width: 28px; background: var(--gold); }
+.carousel-count { color: var(--lavender-gray); font-size: 0.83rem; font-weight: 500; min-width: 48px; text-align: center; }
+
+/* Progress bar */
+.carousel-progress {
+  height: 2px; background: rgba(141,134,201,0.15);
+  margin-top: 1.5rem; position: relative;
+}
+.carousel-progress-bar {
+  position: absolute; top: 0; left: 0; height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--gold));
+  transition: width 0.65s cubic-bezier(0.77,0,0.18,1);
+  border-radius: 2px;
+}
+
+/* ── VIDEO TOUR ── */
+.video-frame-outer {
+  background: white;
+  border-radius: 24px;
+  padding: 1rem;
+  box-shadow: 0 20px 60px rgba(36,32,56,0.12), 0 0 0 1px rgba(141,134,201,0.2);
+  position: relative;
+  max-width: 1100px;   /* batas lebar biar tidak full layar */
+  margin: 0 auto;      /* posisi tengah */
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.video-section {
+  margin-top: 4rem;
+  margin-bottom: 4rem;
+}
+.tour-video {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+.video-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--dark-purple, #2b2440);
+  
+  line-height: 1.2;
+  margin-top: 4rem;
+  margin-bottom: 4rem;
+}
+
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark-purple); color: var(--lavender-gray);
+  padding: 4rem 2rem 1.5rem;
+  border-top: 1px solid rgba(141,134,201,0.12);
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.5rem; font-weight: 800; color: var(--cream);
+  display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;
+}
+.footer-brand-name i { 
+  color: var(--gold); 
+}
+.footer-bio { 
+  font-size: 0.875rem; line-height: 1.75; color: var(--periwinkle); max-width: 300px; margin-bottom: 1.5rem; 
+}
+.footer-social { 
+  display: flex; gap: 10px; 
+}
+.social-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(141,134,201,0.12);
+  border: 1px solid rgba(141,134,201,0.2);
+  color: var(--lavender-gray); font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s; text-decoration: none;
+}
+.social-btn:hover { 
+  background: var(--purple); border-color: var(--purple); color: white; 
+}
+.footer-col h4 { 
+  color: var(--cream); font-weight: 600; font-size: 0.9rem; margin-bottom: 1.25rem; 
+}
+.footer-col ul { 
+  list-style: none; display: flex; flex-direction: column; gap: 0.6rem; 
+}
+.footer-col ul li a {
+  color: var(--lavender-gray); text-decoration: none;
+  font-size: 0.875rem; transition: color 0.2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.footer-col ul li a:hover { 
+  color: var(--cream); 
+}
+.footer-contact-item { 
+  display: flex; align-items: flex-start; gap: 10px; font-size: 0.875rem; margin-bottom: 0.75rem; 
+}
+.footer-contact-item i { 
+  color: var(--gold); margin-top: 2px; flex-shrink: 0; 
+}
+.footer-bottom {
+  border-top: 1px solid rgba(202,196,206,0.1); padding-top: 1.25rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.78rem; color: var(--periwinkle);
+}
+.footer-bottom a { 
+  color: var(--periwinkle); text-decoration: none; 
+}
+.footer-bottom a:hover { 
+  color: var(--lavender-gray); 
+}
+
+/* ════════════════════════════════════
+   RESPONSIVE — TABLET (≤ 992px)
+   ════════════════════════════════════ */
+@media (max-width: 992px) {
+  .property-card {
+    grid-template-columns: 1fr; /* gambar di atas, teks di bawah */
+    min-height: unset;
+  }
+  .card-img-wrap { min-height: 280px; }
+  .footer-inner {
+    grid-template-columns: 1fr 1fr; /* brand full, 2 kolom link di bawah */
+    gap: 2.5rem;
+  }
+  .footer-inner > div:first-child { grid-column: 1 / -1; }
+}
+
+/* ════════════════════════════════════
+   RESPONSIVE — MOBILE (≤ 768px)
+   ════════════════════════════════════ */
+@media (max-width: 768px) {
+  .nav-inner { padding: 0 1.25rem; height: 60px; }
+  .nav-brand { font-size: 1.25rem; }
+
+  /* Hamburger toggle muncul, menu jadi dropdown */
+  .nav-toggle { display: block; }
+  .nav-links {
+    position: absolute; top: 60px; left: 0; right: 0;
+    background: rgba(36,32,56,0.98);
+    flex-direction: column; align-items: flex-start;
+    gap: 0; padding: 0.5rem 0;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease;
+    border-bottom: 1px solid rgba(141,134,201,0.2);
+  }
+  .nav-links.open { max-height: 400px; }
+  .nav-links a {
+    width: 100%; padding: 0.85rem 1.25rem;
+    box-sizing: border-box;
+  }
+  .nav-links a.active::after { display: none; }
+  .nav-links a.active { background: rgba(224,185,106,0.1); }
+
+  .hero { min-height: 70vh; padding: 2rem 0; }
+  .hero-content { padding: 1.5rem; }
+  .hero p { font-size: 0.95rem; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .btn-primary, .btn-outline { justify-content: center; }
+
+  .carousel-section { padding: 4rem 0 3rem; }
+  .carousel-header { padding: 0 1.25rem; margin-bottom: 2.5rem; }
+  .carousel-slide { padding: 0 1.25rem; }
+
+  .card-img-wrap { min-height: 220px; }
+  .card-body { padding: 1.75rem 1.5rem; }
+  .card-title { font-size: 1.35rem; }
+  .card-price { font-size: 1.2rem; }
+  .card-specs { flex-wrap: wrap; gap: 0.75rem 1rem; }
+  .card-cta { flex-direction: column; }
+  .btn-card { width: 100%; justify-content: center; display: flex; }
+
+  .carousel-controls { gap: 1rem; padding: 0 1.25rem; }
+  .carousel-btn { width: 42px; height: 42px; }
+
+  .video-section { padding: 3rem 1.25rem; }
+
+  footer { padding: 3rem 1.25rem 1.25rem; }
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-inner > div:first-child { grid-column: auto; }
+  .footer-bio { max-width: 100%; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+
+/* ════════════════════════════════════
+   RESPONSIVE — SMALL MOBILE (≤ 480px)
+   ════════════════════════════════════ */
+@media (max-width: 480px) {
+  .hero-eyebrow { font-size: 0.7rem; padding: 5px 12px; }
+  .hero h1 { font-size: clamp(1.7rem, 7vw, 2.2rem); }
+  .section-title { font-size: clamp(1.4rem, 5vw, 1.8rem); }
+
+  .card-img-wrap { min-height: 180px; }
+  .card-num { font-size: 0.65rem; }
+  .card-loc, .card-desc { font-size: 0.8rem; }
+
+  .carousel-dots { gap: 6px; }
+  .carousel-count { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <i class="fa-solid fa-house-chimney"></i>KingProperty
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Beranda</a>
+      
+      <a href="listing.html">Listing</a>
+      <a href="kerjasama.html">Kerjasama</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="kontak.html">Kontak</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <h1>Temukan Rumah <em>Impian</em> Anda Bersama Kami</h1>
+    <p>Pilihan hunian terbaik, lokasi strategis, dan harga kompetitif — kami hadirkan pengalaman menemukan rumah yang menyenangkan.</p>
+    <div class="hero-cta">
+      <a href="listing.html" class="btn-primary">
+        <i class="fa-solid fa-search"></i> Jelajahi Properti
+      </a>
+      <a href="kontak.html" class="btn-primary">
+        <i class="fa-solid fa-search"></i> Kontak
+      </a>
+    </div>
+  </div>
+  <!-- <div class="hero-scroll" onclick="document.getElementById('listing').scrollIntoView({behavior:'smooth'})">
+    <span><i class="fa-solid fa-chevron-down"></i>Scroll</span>
+  </div> -->
+</header>
+
+<!-- ── FULLSCREEN CAROUSEL ── -->
+<div id="listing" class="carousel-section">
+  <div class="carousel-header">
+    <!-- <div class="section-eyebrow">Properti Pilihan</div> -->
+    <h2 class="section-title">Properti Unggulan Bulan Ini</h2>
+    <p class="section-sub">Geser untuk menjelajahi koleksi properti eksklusif yang telah kami kurasi khusus untuk Anda.</p>
+  </div>
+
+  <div class="carousel-viewport">
+    <div class="carousel-track" id="carouselTrack">
+
+      <!-- Slide 1 -->
+      <div class="carousel-slide">
+        <div class="property-card">
+          <div class="card-img-wrap">
+            <img src="unsplash2.jpeg" alt="Cluster Amethyst">
+            <span class="card-badge badge-jual">Dijual</span>
+            <div class="card-overlay"></div>
+          </div>
+          <div class="card-body">
+            <p class="card-num">01 / 03</p>
+            <h3 class="card-title">Cluster Amethyst Modern</h3>
+            <p class="card-price">Rp 3,5 Milyar</p>
+            <p class="card-loc"><i class="fa-solid fa-location-dot"></i>Sleman, Yogyakarta</p>
+            <p class="card-desc">Hunian modern dengan desain kontemporer, lingkungan cluster eksklusif, akses mudah ke pusat kota.</p>
+            <div class="card-specs">
+              <div class="spec-item"><i class="fa-solid fa-bed"></i> 4 Kamar Tidur</div>
+              <div class="spec-item"><i class="fa-solid fa-bath"></i> 2 Kamar Mandi</div>
+              <div class="spec-item"><i class="fa-solid fa-ruler-combined"></i> 120 m²</div>
+            </div>
+            <div class="card-cta">
+              <button class="btn-card btn-card-primary">Lihat Detail</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-slide">
+        <div class="property-card">
+          <div class="card-img-wrap">
+            <img src="unsplash5.jpeg" alt="Minimalist House">
+            <span class="card-badge badge-sewa">Sewa</span>
+            <div class="card-overlay"></div>
+          </div>
+          <div class="card-body">
+            <p class="card-num">02 / 03</p>
+            <h3 class="card-title">Minimalist House Pogung</h3>
+            <p class="card-price">Rp 85 Juta / Thn</p>
+            <p class="card-loc"><i class="fa-solid fa-location-dot"></i>Sinduadi, Sleman</p>
+            <p class="card-desc">Rumah minimalis bersih dekat UGM & kampus, cocok untuk keluarga muda atau profesional muda.</p>
+            <div class="card-specs">
+              <div class="spec-item"><i class="fa-solid fa-bed"></i> 3 Kamar Tidur</div>
+              <div class="spec-item"><i class="fa-solid fa-bath"></i> 2 Kamar Mandi</div>
+              <div class="spec-item"><i class="fa-solid fa-ruler-combined"></i> 90 m²</div>
+            </div>
+            <div class="card-cta">
+              <button class="btn-card btn-card-primary">Lihat Detail</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-slide">
+        <div class="property-card">
+          <div class="card-img-wrap">
+            <img src="unsplash3.jpeg" alt="Villa Etno-Modern">
+            <span class="card-badge badge-jual">Dijual</span>
+            <div class="card-overlay"></div>
+          </div>
+          <div class="card-body">
+            <p class="card-num">03 / 03</p>
+            <h3 class="card-title">Villa Etno-Modern Prambanan</h3>
+            <p class="card-price">Rp 2,2 Milyar</p>
+            <p class="card-loc"><i class="fa-solid fa-location-dot"></i>Kalasan, Sleman</p>
+            <p class="card-desc">Villa eksklusif perpaduan arsitektur etnik Jawa dan modern, pemandangan Candi Prambanan yang memukau.</p>
+            <div class="card-specs">
+              <div class="spec-item"><i class="fa-solid fa-bed"></i> 5 Kamar Tidur</div>
+              <div class="spec-item"><i class="fa-solid fa-bath"></i> 3 Kamar Mandi</div>
+              <div class="spec-item"><i class="fa-solid fa-ruler-combined"></i> 200 m²</div>
+            </div>
+            <div class="card-cta">
+              <button class="btn-card btn-card-primary">Lihat Detail</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /track -->
+  </div><!-- /viewport -->
+
+  <div class="carousel-controls">
+    <button class="carousel-btn" id="prevBtn" aria-label="Previous">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+    <div class="carousel-dots" id="carouselDots"></div>
+    <button class="carousel-btn" id="nextBtn" aria-label="Next">
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
+
+  <div style="max-width:600px;margin:0 auto;padding:0 2rem;">
+    <div class="carousel-progress">
+      <div class="carousel-progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── VIDEO TOUR ── -->
+<div class="video-section">
+  <div class="video-inner">
+    <h2 class="video-title">Your Property, Our Priority</h2>
+
+    <div class="video-frame-outer">
+      <div class="video-frame">
+       <iframe
+        class="tour-video"
+        src="https://www.youtube.com/embed/UokV7Bi3yss?si=DyiacDqDT6h0blhi"
+        title="Property Tour"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name"><i class="fa-solid fa-house-chimney"></i>KingProperty</div>
+      <p class="footer-bio">Solusi terbaik dan terpercaya untuk menemukan properti, dan hunian anda di JAWIR.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigasi</h4>
+      <ul>
+        <li><a href="listing.html"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem;opacity:0.5;"></i>Listing Properti</a></li>
+        <li><a href="kerjasama.html"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem;opacity:0.5;"></i>Kerjasama Mitra</a></li>
+        <li><a href="aboutus.html"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem;opacity:0.5;"></i>Tentang Kami</a></li>
+        <li><a href="kontak.html"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem;opacity:0.5;"></i>Hubungi Kami</a></li>
+      </ul>
+    </div>
+    <div id="kontak" class="footer-col">
+      <h4>Kontak Kami</h4>
+      <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>info@kingproperty.com</span></div>
+      <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span>+62 812-3456-7890</span></div>
+      <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Jl. Malioboro No. 12, Yogyakarta</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 KingProperty. All rights reserved.</span>
+    <span><a href="#">Made by</a> · <a href="#">KingProperty</a></span>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════
+// ── Mobile Nav Toggle ──
+// Fungsi untuk membuka/menutup menu navigasi di tampilan mobile
+// ══════════════════════════════════════
+(function() {
+  // Ambil elemen tombol toggle (biasanya ikon hamburger) dan container link navigasi
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+
+  // Saat tombol toggle diklik
+  toggle.addEventListener('click', () => {
+    // toggle class 'open' pada links -> menampilkan/menyembunyikan menu
+    // classList.toggle() akan return true jika class berhasil ditambahkan (menu terbuka)
+    const isOpen = links.classList.toggle('open');
+
+    // Update atribut aria-expanded untuk aksesibilitas (screen reader)
+    toggle.setAttribute('aria-expanded', isOpen);
+
+    // Ganti ikon: kalau menu terbuka -> ikon silang (X), kalau tertutup -> ikon garis tiga (hamburger)
+    toggle.innerHTML = isOpen
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+  });
+
+  // Ambil semua link <a> di dalam menu navigasi
+  links.querySelectorAll('a').forEach(a => {
+    // Saat salah satu link diklik, menu otomatis tertutup
+    // (berguna di mobile, supaya user tidak perlu klik tombol toggle lagi setelah pindah halaman/section)
+    a.addEventListener('click', () => {
+      links.classList.remove('open');           // tutup menu
+      toggle.setAttribute('aria-expanded', false); // update aksesibilitas
+      toggle.innerHTML = '<i class="fa-solid fa-bars"></i>'; // kembalikan ikon ke hamburger
+    });
+  });
+})();
+
+
+// ══════════════════════════════════════
+// ── Particles ──
+// Membuat elemen partikel (bulatan/kotak) secara acak untuk efek dekoratif animasi background
+// ══════════════════════════════════════
+(function() {
+  // Container tempat semua partikel akan dimasukkan
+  const container = document.getElementById('particles');
+
+  // Buat 18 partikel
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div'); // buat elemen div baru
+    p.className = 'particle';                // beri class untuk styling CSS (animasi, bentuk, dll)
+
+    // Ukuran partikel acak antara 20px - 100px
+    const size = Math.random() * 80 + 20;
+
+    // Atur style inline: ukuran, posisi horizontal acak, durasi & delay animasi acak
+    // Supaya tiap partikel punya ukuran dan gerakan yang berbeda-beda (efek natural/organik)
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*20+15}s;
+      animation-delay:${Math.random()*-25}s;
+    `;
+
+    // Masukkan partikel ke dalam container
+    container.appendChild(p);
+  }
+})();
+
+
+// ══════════════════════════════════════
+// ── Carousel ──
+// Slider/carousel dengan fitur: dots navigasi, tombol prev/next,
+// progress bar, swipe (mobile), drag (desktop), dan auto-advance
+// ══════════════════════════════════════
+(function() {
+  // Ambil elemen-elemen utama carousel
+  const track    = document.getElementById('carouselTrack');   // wadah yang berisi semua slide (yang akan digeser)
+  const slides   = track.querySelectorAll('.carousel-slide');  // semua slide individual
+  const dotsWrap = document.getElementById('carouselDots');    // wadah untuk titik-titik navigasi (dots)
+  const prevBtn  = document.getElementById('prevBtn');         // tombol panah kiri (sebelumnya)
+  const nextBtn  = document.getElementById('nextBtn');         // tombol panah kanan (selanjutnya)
+  const progBar  = document.getElementById('progressBar');     // progress bar penanda posisi slide
+  const total    = slides.length;                              // jumlah total slide
+  let current    = 0;                                          // index slide yang sedang aktif (mulai dari 0)
+  let autoTimer;                                                // variabel untuk menyimpan interval auto-advance
+
+  // ── Membuat dot navigasi secara dinamis sesuai jumlah slide ──
+  slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    // Slide pertama (index 0) otomatis diberi class 'active'
+    d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', `Slide ${i+1}`); // label aksesibilitas
+    // Saat dot diklik, langsung pindah ke slide sesuai index dot tersebut
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  });
+
+
+  // ── Fungsi untuk update tampilan carousel sesuai slide aktif (current) ──
+  function update(animate=true) {
+    // Jika animate = false (dipakai saat load pertama kali), matikan dulu transisi CSS
+    // supaya perpindahan slide pertama tidak ikut animasi geser
+    if (!animate) track.style.transition = 'none';
+
+    // Geser track sejauh (current * 100%) ke kiri, sehingga slide aktif terlihat
+    track.style.transform = `translateX(-${current * 100}%)`;
+
+    if (!animate) {
+      void track.offsetWidth; // trik "reflow" agar browser langsung apply perubahan tanpa animasi
+      track.style.transition = ''; // kembalikan transisi normal untuk slide selanjutnya
+    }
+
+    // Update dot: beri class 'active' hanya pada dot yang sesuai slide aktif
+    dotsWrap.querySelectorAll('.carousel-dot').forEach((d,i) => {
+      d.classList.toggle('active', i === current);
+    });
+
+    // Nonaktifkan tombol prev jika sudah di slide pertama
+    prevBtn.disabled = current === 0;
+    // Nonaktifkan tombol next jika sudah di slide terakhir
+    nextBtn.disabled = current === total - 1;
+
+    // Update lebar progress bar berdasarkan posisi slide saat ini
+    progBar.style.width = `${((current + 1) / total) * 100}%`;
+  }
+
+  // ── Fungsi untuk pindah ke slide tertentu berdasarkan index ──
+  function goTo(idx) {
+    // Math.max/min memastikan index tidak keluar dari batas (0 sampai total-1)
+    current = Math.max(0, Math.min(total-1, idx));
+    update();       // update tampilan
+    resetAuto();    // reset timer auto-advance supaya tidak langsung ganti slide setelah user interaksi manual
+  }
+
+  // Tombol prev & next memanggil goTo() dengan index -1/+1 dari slide saat ini
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+
+  // ── Swipe support (untuk layar sentuh/mobile) ──
+  let startX = 0;
+  // Simpan posisi X saat jari mulai menyentuh layar
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
+  // Saat jari diangkat, hitung selisih jarak geser (dx)
+  track.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    // Jika geseran lebih dari 50px, pindah slide (kiri = next, kanan = prev)
+    if (Math.abs(dx) > 50) goTo(current + (dx < 0 ? 1 : -1));
+  });
+
+
+  // ── Drag support (untuk mouse di desktop) ──
+  let dragStart = 0, dragging = false;
+  // Saat mouse ditekan, simpan posisi awal dan set status dragging = true
+  track.addEventListener('mousedown', e => { dragStart = e.clientX; dragging = true; });
+  // Saat mouse bergerak ketika dragging aktif, cegah perilaku default browser (misal: seleksi teks/gambar)
+  track.addEventListener('mousemove', e => { if(dragging) e.preventDefault(); });
+  // Saat mouse dilepas, hitung jarak geser dan pindah slide jika cukup jauh (>60px)
+  track.addEventListener('mouseup', e => {
+    if (!dragging) return; 
+    dragging = false;
+    const dx = e.clientX - dragStart;
+    if (Math.abs(dx) > 60) goTo(current + (dx < 0 ? 1 : -1));
+  });
+  // Jika mouse keluar dari area track saat masih dragging, hentikan status dragging
+  track.addEventListener('mouseleave', () => { dragging = false; });
+
+
+  // ── Auto-advance (slide berganti otomatis setiap beberapa detik) ──
+  function startAuto() {
+    // Set interval setiap 5 detik untuk pindah ke slide berikutnya
+    // Jika sudah di slide terakhir, kembali ke slide pertama (looping)
+    autoTimer = setInterval(() => goTo(current < total-1 ? current+1 : 0), 5000);
+  }
+  // Reset timer: hentikan interval lama, mulai interval baru
+  // Dipanggil setiap kali user berinteraksi manual (klik dot/tombol/swipe/drag)
+  // supaya auto-advance tidak "tabrakan" dengan aksi manual user
+  function resetAuto() { clearInterval(autoTimer); startAuto(); }
+  startAuto(); // mulai auto-advance saat halaman pertama kali load
+
+
+  // ── Pause on hover (auto-advance berhenti saat mouse hover di atas carousel) ──
+  track.addEventListener('mouseenter', () => clearInterval(autoTimer)); // hentikan auto saat di-hover
+  track.addEventListener('mouseleave', () => { 
+    if(!dragging) startAuto(); // lanjutkan auto lagi saat mouse keluar (kecuali sedang drag)
+  });
+
+  // Panggil update() pertama kali tanpa animasi, untuk set tampilan awal carousel
+  update(false);
+})();
+</script>
+</body>
+</html>
